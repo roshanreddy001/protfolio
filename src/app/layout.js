@@ -1,23 +1,31 @@
-import { Inter, Outfit, Great_Vibes } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import LoadingBar from "@/components/ui/LoadingBar"; // Will implement later or skip if simple
-import MobileNotice from "@/components/ui/MobileNotice";
+import CursorGlow from "@/components/ui/CursorGlow";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-heading" });
-const greatVibes = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-script" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
 
 export const metadata = {
-  title: "Roshna Reddy Basava | Full Stack Developer",
-  description: "Premium personal portfolio of Roshna Reddy Basava, featuring frame-based animation and 3D depth.",
+  title: "Roshan Reddy Basava | Aspiring Backend Engineer & Full Stack Developer",
+  description:
+    "Portfolio of Roshan Reddy Basava — Computer Science student at VIT-AP specializing in Java, Spring Boot, Backend System Design, Kubernetes, Jenkins CI/CD, and SQL & Database Management.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${outfit.variable} ${greatVibes.variable}`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+      <body>
+        <CursorGlow />
         {children}
-        <MobileNotice />
       </body>
     </html>
   );

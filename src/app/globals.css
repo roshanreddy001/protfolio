@@ -1,29 +1,31 @@
 :root {
-  --background: #050510;
-  --foreground: #ffffff;
-  /* Pure White for max brightness */
+  --background: #03050a;
+  --surface: #090d1a;
+  --surface-card: rgba(10, 15, 30, 0.72);
+  --surface-elevated: rgba(15, 22, 44, 0.85);
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --subtle: #64748b;
 
-  --primary: #0a0a1f;
-  --secondary: #11112b;
   --accent: #60a5fa;
-  /* Brighter Blue (Tailwind blue-400) */
-  --accent-glow: rgba(96, 165, 250, 0.6);
-  /* Stronger glow */
+  --accent-strong: #3b82f6;
+  --accent-cyan: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-emerald: #10b981;
+  --accent-glow: rgba(59, 130, 246, 0.35);
 
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  /* Slightly more visible glass */
-  --glass-border: rgba(255, 255, 255, 0.1);
-  /* Brighter borders */
-  --glass-highlight: rgba(255, 255, 255, 0.15);
-
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.025);
+  --glass-border: rgba(255, 255, 255, 0.085);
+  --glass-border-hover: rgba(96, 165, 250, 0.42);
+  --specular-top: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(147, 197, 253, 0.5) 50%,
+    transparent 100%
+  );
 
   --easing-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Ultra-Bright Gradient */
-  --rich-gradient: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #cbd5e1 100%);
-  --rich-glow: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+  --rich-gradient: linear-gradient(135deg, #ffffff 0%, #e2e8f0 52%, #93c5fd 100%);
 }
 
 * {
@@ -32,61 +34,75 @@
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
 html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  /* Improved Readability */
-  line-height: 1.7;
-  font-size: 1.1rem;
-  /* Increased size */
-  letter-spacing: 0.01em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-  /* Added shadow for contrast */
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
+  font-size: 16px;
 }
 
-/* 
-   --------------------------------------------------
-   BILLION DOLLAR AESTHETIC VISUALS 
-   --------------------------------------------------
-*/
-
-/* 1. Cinematic Grain */
+/* Precision multi-layered static studio lighting (0 animation cost) */
 body::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  z-index: -2;
   pointer-events: none;
-  z-index: 9999;
-  opacity: 0.05;
-  /* Subtle texture */
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -12%, rgba(59, 130, 246, 0.2), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 92% 14%, rgba(56, 189, 248, 0.11), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 8% 78%, rgba(99, 102, 241, 0.09), transparent 62%),
+    radial-gradient(ellipse 60% 40% at 50% 105%, rgba(59, 130, 246, 0.08), transparent 65%);
 }
 
-/* 2. Ambient Atmosphere */
+/* Architectural hairline grid with radial horizon fade */
 body::after {
   content: "";
   position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 120vw;
-  height: 120vh;
-  transform: translate(-50%, -50%);
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, rgba(20, 30, 60, 0.15) 0%, rgba(0, 0, 0, 0) 60%);
-  filter: blur(100px);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 20%, #000 30%, transparent 100%);
 }
 
+/* Lightweight GPU-accelerated cursor spotlight */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    560px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px),
+    rgba(59, 130, 246, 0.08),
+    transparent 65%
+  );
+}
 
-/* Custom Scrollbar for non-lenis browsers */
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -96,44 +112,48 @@ body::after {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--glass-highlight);
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
-/* Typography Defaults */
+/* Editorial Typography */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-heading), system-ui, sans-serif;
   letter-spacing: -0.03em;
-  /* Tighter, more editorial */
-  font-weight: 600;
-  line-height: 1.1;
-  /* Tighter headings */
+  font-weight: 700;
+  line-height: 1.12;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: opacity 0.3s var(--easing-smooth);
 }
 
-a:hover {
-  opacity: 0.7;
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
 }
 
-/* Utilities */
+/* Container */
 .container {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
 }
 
 .gradient-text {
@@ -141,5 +161,54 @@ a:hover {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: var(--rich-glow);
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.09);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.035em;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

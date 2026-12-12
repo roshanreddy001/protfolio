@@ -1,234 +1,243 @@
-/* Premium Floating Glass Dock */
+.scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #38bdf8, #818cf8);
+  transform-origin: 0%;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.headerWrap {
+  position: fixed;
+  top: 1.15rem;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
 .nav {
-    position: fixed;
-    top: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    max-width: 90vw;
-    z-index: 100;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-
-    /* The "9 Million Dollar" Glass Effect */
-    background: rgba(15, 15, 25, 0.6);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow:
-        0 4px 30px rgba(0, 0, 0, 0.1),
-        0 1px 3px rgba(255, 255, 255, 0.05) inset;
-
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+  width: 100%;
+  max-width: 940px;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(8, 12, 24, 0.72);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .scrolled {
-    background: rgba(5, 5, 10, 0.8);
-    box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.3),
-        0 1px 3px rgba(255, 255, 255, 0.08) inset;
-    border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(5, 8, 18, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 16px 46px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .navContainer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 3rem;
-    /* Space between logo and menu */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .logo {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: white;
-    letter-spacing: -0.02em;
-    cursor: pointer;
-    background: linear-gradient(to right, #fff, #cbd5e1);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    transition: opacity 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
 }
 
-.logo:hover {
-    opacity: 0.8;
+.logoBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.logoText {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
 }
 
 .desktopMenu {
-    display: flex;
-    gap: 0.5rem;
-    /* Pill spacing */
-    align-items: center;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
 }
 
 .navLink {
-    position: relative;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.7);
-    padding: 0.5rem 1rem;
-    border-radius: 99px;
-    transition: all 0.3s ease;
-    text-decoration: none;
+  position: relative;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.44rem 0.92rem;
+  border-radius: 9999px;
+  transition: color 0.2s ease;
 }
 
 .navLink:hover {
-    color: white;
-    background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
-.activeLink {
-    color: white;
-    background: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-    font-weight: 600;
+.activeLinkText {
+  color: #ffffff;
 }
 
-/* Remove old underline */
-.linkUnderline {
-    display: none;
+.activePill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  z-index: 0;
 }
 
-/* Mobile Toggle */
+.navLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.contactCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(37, 99, 235, 0.16));
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.contactCta:hover,
+.contactCtaActive {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.38);
+}
+
 .mobileToggle {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    padding: 0.5rem;
-    border-radius: 50%;
-    transition: background 0.3s;
-}
-
-.mobileToggle:hover {
-    background: rgba(255, 255, 255, 0.1);
+  display: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Mobile Menu Overlay */
 .mobileMenu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: #050505;
-    /* Deep luxury black */
-    z-index: 200;
-    /* Above everything */
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    will-change: transform;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.98);
+  backdrop-filter: blur(22px);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
 }
 
-.open {
-    /* Handled by Framer Motion y: 0% */
-}
-
-/* Close Button Positioned Perfectly */
 .closeToggle {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: none;
-    color: white;
-    cursor: pointer;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.closeToggle:hover {
-    background: white;
-    color: black;
-    transform: rotate(90deg);
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mobileLinks {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 400px;
-    padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  width: 100%;
+  max-width: 340px;
+  padding: 2rem;
 }
 
 .mobileLink {
-    display: flex;
-    align-items: flex-end;
-    /* Align baseline */
-    gap: 1.5rem;
-    text-decoration: none;
-    cursor: pointer;
-    overflow: hidden;
-    /* For reveal effects if needed */
+  display: flex;
+  align-items: baseline;
+  gap: 1.15rem;
 }
 
 .linkIndex {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    color: var(--accent);
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    /* Align with text baseline visually */
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .linkText {
-    font-family: var(--font-heading);
-    font-size: 3rem;
-    /* Huge, cinematic */
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.5);
-    /* Dimmed initially */
-    transition: all 0.3s ease;
-    line-height: 1;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .mobileLink:hover .linkText {
-    color: white;
-    /* Bright on hover */
-    transform: translateX(10px);
+  color: #ffffff;
+  transform: translateX(6px);
 }
 
 .menuFooter {
-    position: absolute;
-    bottom: 3rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.3);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  position: absolute;
+  bottom: 2.25rem;
+  font-size: 0.8rem;
+  color: var(--subtle);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-@media (max-width: 768px) {
-    .nav {
-        top: 1.5rem;
-        padding: 0.75rem 1.25rem;
-        width: 90%;
-        justify-content: space-between;
-    }
+@media (max-width: 840px) {
+  .desktopMenu,
+  .contactCta {
+    display: none;
+  }
 
-    .navContainer {
-        width: 100%;
-        gap: 0;
-    }
-
-    .desktopMenu {
-        display: none;
-    }
-
-    .mobileToggle {
-        display: block;
-    }
+  .mobileToggle {
+    display: inline-flex;
+  }
 }

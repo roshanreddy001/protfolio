@@ -1,76 +1,68 @@
 'use client';
 
-import { Github, Linkedin, Mail, FileText, Heart } from 'lucide-react';
+import { Linkedin, Mail, ArrowUp } from 'lucide-react';
 import styles from './Footer.module.css';
 
 export default function Footer() {
-    return (
-        <footer className={styles.footer}>
-            <div className={styles.glassBackground} />
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-            <div className={`container ${styles.container}`}>
-                <div className={styles.content}>
-
-                    {/* Brand & Quote */}
-                    <div className={styles.brandSection}>
-                        <h3 className={styles.logo}>Roshan Reddy Basava</h3>
-                        <p className={styles.quote}>
-                            "Building the future, one pixel at a time."
-                        </p>
-                    </div>
-
-                    {/* Social Links */}
-                    <div className={styles.linkSection}>
-                        <a
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.socialLink}
-                            aria-label="GitHub"
-                        >
-                            <Github size={20} />
-                            <span>GitHub</span>
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/roshan-reddy-basava-54b449322"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.socialLink}
-                            aria-label="LinkedIn"
-                        >
-                            <Linkedin size={20} />
-                            <span>LinkedIn</span>
-                        </a>
-                        <a
-                            href="mailto:reddyroshan976@gmail.com"
-                            className={styles.socialLink}
-                            aria-label="Email"
-                        >
-                            <Mail size={20} />
-                            <span>Email</span>
-                        </a>
-                        <a
-                            href="/resume.pdf"
-                            download
-                            className={`${styles.socialLink} ${styles.resumeLink}`}
-                            aria-label="Download Resume"
-                        >
-                            <FileText size={20} />
-                            <span>Resume</span>
-                        </a>
-                    </div>
-                </div>
-
-                {/* Bottom Bar */}
-                <div className={styles.bottomBar}>
-                    <p className={styles.copyright}>
-                        © {new Date().getFullYear()} Roshna Reddy Basava. All rights reserved.
-                    </p>
-                    <p className={styles.madeWith}>
-                        Made with <Heart size={14} className={styles.heart} />
-                    </p>
-                </div>
+  return (
+    <footer className={styles.footer}>
+      <div className="container">
+        <div className={styles.topRow}>
+          <div className={styles.brandSection}>
+            <div className={styles.brandRow}>
+              <span className={styles.logoBadge}>RB</span>
+              <h3 className={styles.logo}>Roshan Reddy Basava</h3>
             </div>
-        </footer>
-    );
+            <p className={styles.quote}>
+              Aspiring Backend Engineer · Java, Spring Boot, Kubernetes &amp; CI/CD.
+            </p>
+          </div>
+
+          <div className={styles.linkSection}>
+            <a
+              href="https://www.linkedin.com/in/roshan-reddy-basava-54b449322"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={17} />
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="mailto:reddyroshan976@gmail.com"
+              className={styles.socialLink}
+              aria-label="Email"
+            >
+              <Mail size={17} />
+              <span>Email</span>
+            </a>
+
+            <a
+              href="#home"
+              onClick={scrollToTop}
+              className={styles.topBtn}
+              aria-label="Back to top"
+            >
+              <ArrowUp size={16} />
+              <span>Top</span>
+            </a>
+          </div>
+        </div>
+
+        <div className={styles.bottomBar}>
+          <p className={styles.copyright}>
+            &copy; {new Date().getFullYear()} Roshan Reddy Basava. All rights reserved.
+          </p>
+          <p className={styles.location}>Greater Hyderabad Area · VIT-AP &apos;28</p>
+        </div>
+      </div>
+    </footer>
+  );
 }

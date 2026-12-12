@@ -1,200 +1,205 @@
 .section {
-    padding: 8rem 0;
-    position: relative;
-    /* Dark background to make glass pop */
-    background: radial-gradient(circle at 50% 50%, rgba(20, 20, 30, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+  padding: 5.5rem 0;
+  position: relative;
 }
 
-.heading {
-    font-size: 3.5rem;
-    margin-bottom: 5rem;
-    text-align: center;
-    color: white;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.filterTab {
+  padding: 0.48rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--easing-smooth);
+}
+
+.filterTab:hover {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.filterTabActive {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.22);
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
 }
 
-/* Glass Container for each category */
-.categoryContainer {
-    position: relative;
-    padding: 2rem;
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden; /* Important for marquee */
-    transition: transform 0.3s ease, border-color 0.3s ease;
+.gridSingle {
+  grid-template-columns: 1fr;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-.categoryContainer:hover {
-    border-color: rgba(255, 255, 255, 0.2);
+.categoryCard {
+  position: relative;
+  background: linear-gradient(165deg, rgba(12, 18, 36, 0.84) 0%, rgba(7, 10, 22, 0.86) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 1.85rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  transition: border-color 0.25s ease, transform 0.25s var(--easing-smooth);
+  overflow: hidden;
+}
+
+.specularLine {
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.4), transparent);
+  pointer-events: none;
+}
+
+.categoryCard:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
 }
 
 .categoryHeader {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    font-family: var(--font-heading);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.categoryIcon {
-    color: var(--accent);
-    /* For lucide-react */
+.categoryTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.categoryIconBox {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .categoryTitle {
-    font-size: 1.5rem;
-    color: #ffffff;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  font-size: 1.18rem;
+  color: #f8fafc;
+  margin-bottom: 0.15rem;
 }
 
-/* Marquee container */
-.marqueeContainer {
-    display: flex;
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    padding: 1rem 0 2.5rem 0; /* Extra bottom padding for tooltip */
-    container-type: inline-size;
+.categorySubtitle {
+  font-size: 0.83rem;
+  color: var(--muted);
 }
 
-/* The actual scrolling content representing a single turn */
-.marqueeContent {
-    display: flex;
-    gap: 1.5rem;
-    animation: scroll 15s linear infinite;
-    width: max-content;
+.categoryBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.62rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #93c5fd;
+  white-space: nowrap;
 }
 
-.marqueeContainer:hover .marqueeContent {
-    animation-play-state: paused;
+.skillsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.72rem;
 }
 
-@keyframes scroll {
-    0% {
-        transform: translateX(100cqi);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
+.skillChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.92rem 0.52rem 0.62rem;
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  transition: all 0.2s ease;
 }
 
-/* Individual skill card inside marquee */
-.skillCard {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    min-width: 120px;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    transition: all 0.3s ease;
-    cursor: default;
-    position: relative;
+.skillChip:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(96, 165, 250, 0.42);
+  transform: translateY(-2px);
 }
 
-.skillCard:hover {
-    transform: translateY(-5px) scale(1.05);
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
-    /* Glow effect */
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+.iconPlate {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 3px;
+  flex-shrink: 0;
 }
 
-/* Tooltip/Tagline on hover */
-.skillCard::after {
-    content: attr(data-tagline);
-    position: absolute;
-    bottom: -2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.8);
-    color: #fff;
-    padding: 0.3rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    letter-spacing: 0.3px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease, bottom 0.3s ease;
-    white-space: nowrap;
-    z-index: 10;
-}
-
-.skillCard:hover::after {
-    opacity: 1;
-    bottom: -1.2rem;
-}
-
-.skillIconWrapper {
-    width: 56px;
-    height: 56px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.lightPlate {
+  background: rgba(248, 250, 252, 0.92);
 }
 
 .skillIcon {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
-    transition: filter 0.3s ease;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
 }
 
-.skillCard:hover .skillIcon {
-    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.4));
+.lucideSkillIcon {
+  color: var(--accent);
 }
 
 .skillName {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #e2e8f0;
-    text-align: center;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e2e8f0;
 }
 
-@media (max-width: 1024px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media (max-width: 768px) {
-    .section {
-        padding: 6rem 0;
-    }
+@media (max-width: 860px) {
+  .section {
+    padding: 3.75rem 0;
+  }
 
-    .heading {
-        font-size: 2.5rem;
-        margin-bottom: 3rem;
-    }
+  .grid {
+    grid-template-columns: 1fr;
+  }
 
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding: 0 1rem;
-    }
-
-    .categoryContainer {
-        padding: 1.5rem;
-    }
+  .categoryBadge {
+    display: none;
+  }
 }
